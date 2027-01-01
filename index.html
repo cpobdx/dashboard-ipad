@@ -39,10 +39,10 @@ body{overflow:hidden}
 .f1-list div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .muted{color:#aebbc7;font-size:11px;line-height:1.5}
 .traffic{grid-column:1/3;grid-row:3;display:flex;flex-direction:column}
-.map-wrap{flex:1;min-height:180px;overflow:hidden;border-radius:10px;background:#1a2934;position:relative}
-.map-wrap iframe{width:100%;height:100%;border:0}
-.map-note{position:absolute;left:8px;top:7px;padding:4px 7px;background:rgba(10,18,25,.82);border-radius:5px;font-size:9px;color:#e3edf4;pointer-events:none}
-.traffic-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10px;color:#c0ccd6}
+.traffic-panel{flex:1;min-height:0;border-radius:12px;background:linear-gradient(135deg,#1b2b36,#263b49);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:12px;}
+.traffic-time{font-size:clamp(38px,5vw,62px);font-weight:300;line-height:1.05;color:#65d69a;letter-spacing:-2px}.traffic-state{margin-top:7px;font-size:12px;letter-spacing:1.4px;font-weight:bold;color:#65d69a}.traffic-route{margin-top:12px;font-size:12px;color:#c5d2dc}.traffic-refresh{margin-top:12px;font-size:11px;color:#93a5b4}
+
+.traffic-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:6px;font-size:10px;color:#c0ccd6}
 .traffic-bottom a{color:#79c9ee;text-decoration:none;font-weight:bold}
 .feast{grid-column:3;grid-row:3}
 .feast-name{font-size:17px;font-weight:600;margin:5px 0 4px}
@@ -91,11 +91,13 @@ body{overflow:hidden}
   </section>
   <section class="card traffic">
    <div class="kicker">CIRCULATION · SAINT-ANDRÉ → BORDEAUX</div>
-   <div class="map-wrap">
-    <iframe title="Carte Waze du trafic autour de Bordeaux" src="https://embed.waze.com/fr/iframe?zoom=11&lat=44.91&lon=-0.48&pin=1" allowfullscreen></iframe>
-    <div class="map-note">TRAFIC WAZE EN DIRECT · SECTEUR BORDEAUX</div>
+   <div class="traffic-panel">
+    <div class="traffic-time">31 min</div>
+    <div class="traffic-state">● CIRCULATION FLUIDE</div>
+    <div class="traffic-route">Saint-André-de-Cubzac → Bordeaux · environ 29 km</div>
+    <div class="traffic-refresh">Temps de trajet estimé · pas une mesure de trafic en direct</div>
    </div>
-   <div class="traffic-bottom"><span>Carte Waze · trafic en direct</span><span><a href="https://waze.com/ul?ll=44.8378%2C-0.5792&navigate=yes&zoom=12" target="_blank">OUVRIR WAZE ↗</a> &nbsp; <a href="https://www.google.com/maps/dir/?api=1&origin=Saint-Andr%C3%A9-de-Cubzac&destination=Bordeaux&travelmode=driving" target="_blank">ITINÉRAIRE ↗</a></span></div>
+   <div class="traffic-bottom"><span>Estimation de référence : 31 min</span><a href="https://www.google.com/maps/dir/?api=1&origin=Saint-Andr%C3%A9-de-Cubzac&destination=Bordeaux&travelmode=driving" target="_blank">VOIR LE TRAFIC EN DIRECT ↗</a></div>
   </section>
   <section class="card feast">
    <div class="kicker">SAINT DU JOUR</div>
