@@ -39,7 +39,7 @@ body{overflow:hidden}
 .f1-list div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .muted{color:#aebbc7;font-size:11px;line-height:1.5}
 .traffic{grid-column:1/3;grid-row:3;display:flex;flex-direction:column}
-.map-wrap{flex:1;min-height:0;overflow:hidden;border-radius:10px;background:#1a2934;position:relative}
+.map-wrap{flex:1;min-height:180px;overflow:hidden;border-radius:10px;background:#1a2934;position:relative}
 .map-wrap iframe{width:100%;height:100%;border:0}
 .map-note{position:absolute;left:8px;top:7px;padding:4px 7px;background:rgba(10,18,25,.82);border-radius:5px;font-size:9px;color:#e3edf4;pointer-events:none}
 .traffic-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10px;color:#c0ccd6}
@@ -92,10 +92,10 @@ body{overflow:hidden}
   <section class="card traffic">
    <div class="kicker">CIRCULATION · SAINT-ANDRÉ → BORDEAUX</div>
    <div class="map-wrap">
-    <iframe title="Carte Waze du trafic autour de Bordeaux" src="https://embed.waze.com/iframe?zoom=10&lat=44.91&lon=-0.48&ct=livemap" allowfullscreen></iframe>
+    <iframe title="Carte Waze du trafic autour de Bordeaux" src="https://embed.waze.com/fr/iframe?zoom=11&lat=44.91&lon=-0.48&pin=1" allowfullscreen></iframe>
     <div class="map-note">TRAFIC WAZE EN DIRECT · SECTEUR BORDEAUX</div>
    </div>
-   <div class="traffic-bottom"><span>Vert : fluide · Orange : ralenti · Rouge : dense</span><a href="https://www.google.com/maps/dir/?api=1&origin=Saint-Andr%C3%A9-de-Cubzac&destination=Bordeaux&travelmode=driving" target="_blank">OUVRIR L'ITINÉRAIRE ↗</a></div>
+   <div class="traffic-bottom"><span>Carte Waze · trafic en direct</span><span><a href="https://waze.com/ul?ll=44.8378%2C-0.5792&navigate=yes&zoom=12" target="_blank">OUVRIR WAZE ↗</a> &nbsp; <a href="https://www.google.com/maps/dir/?api=1&origin=Saint-Andr%C3%A9-de-Cubzac&destination=Bordeaux&travelmode=driving" target="_blank">ITINÉRAIRE ↗</a></span></div>
   </section>
   <section class="card feast">
    <div class="kicker">SAINT DU JOUR</div>
