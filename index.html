@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111820">
+<title>Mon Dashboard</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#10161d;color:#f5f7fa;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{overflow:hidden}
+.dashboard{height:100%;width:100%;padding:13px;background:radial-gradient(circle at 75% 0%,#263849 0,#151f29 48%,#10161d 100%);display:flex;flex-direction:column}
+.top{height:82px;min-height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 7px 8px}
+.clock{font-size:64px;font-weight:300;letter-spacing:-3px;line-height:1}
+.date{margin-top:5px;color:#aab8c5;font-size:13px;letter-spacing:1.2px;text-transform:uppercase}
+.brand{text-align:right;color:#94a4b3;font-size:10px;letter-spacing:2px}
+.brand strong{display:block;color:#f2f5f8;font-size:14px;letter-spacing:1.5px;margin-bottom:5px}
+.grid{height:calc(100% - 103px);display:grid;grid-template-columns:1.12fr 1.12fr .96fr;grid-template-rows:1.05fr 1.28fr .94fr;gap:10px;min-height:0}
+.card{background:rgba(35,45,56,.94);border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:12px;min-width:0;min-height:0;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.17)}
+.kicker{font-size:10px;letter-spacing:1.5px;color:#9eafbe;font-weight:bold;text-transform:uppercase;margin-bottom:8px}
+.weather{grid-column:1/4;display:flex;padding:10px 8px}
+.city{flex:1;padding:3px 11px;border-right:1px solid rgba(255,255,255,.09);min-width:0}
+.city:last-child{border:0}
+.cityname{font-size:11px;letter-spacing:.8px;color:#b5c3cf;font-weight:bold;white-space:nowrap}
+.temp{font-size:36px;font-weight:300;line-height:1.2;margin:3px 0}
+.weatherline{font-size:11px;color:#c0cbd5;line-height:1.55}
+.sea{color:#7ed4ef}
+.photo{grid-column:1/3;grid-row:2;position:relative;padding:0;background:#293b4a}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;opacity:.82}
+.photo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:65%;background:linear-gradient(0deg,rgba(8,13,19,.9),rgba(8,13,19,0))}
+.photo-label{position:absolute;z-index:2;left:16px;bottom:13px}
+.photo-label .kicker{color:#d5e0e9;margin-bottom:4px}
+.photo-title{font-size:22px;font-weight:500}
+.f1{grid-column:3;grid-row:2}
+.f1-main{font-size:19px;font-weight:600;margin:6px 0 7px}
+.f1-list{font-size:11px;line-height:1.55;color:#c3ced8}
+.f1-list div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.muted{color:#aebbc7;font-size:11px;line-height:1.5}
+.traffic{grid-column:1/3;grid-row:3;display:flex;flex-direction:column}
+.map-wrap{flex:1;min-height:0;overflow:hidden;border-radius:10px;background:#1a2934;position:relative}
+.map-wrap iframe{width:100%;height:100%;border:0}
+.map-note{position:absolute;left:8px;top:7px;padding:4px 7px;background:rgba(10,18,25,.82);border-radius:5px;font-size:9px;color:#e3edf4;pointer-events:none}
+.traffic-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:10px;color:#c0ccd6}
+.traffic-bottom a{color:#79c9ee;text-decoration:none;font-weight:bold}
+.feast{grid-column:3;grid-row:3}
+.feast-name{font-size:17px;font-weight:600;margin:5px 0 4px}
+.footer{height:19px;min-height:19px;font-size:9px;color:#758594;text-align:right;padding:5px 3px 0}
+.status{color:#8fbd9e}
+@media (max-width:700px){
+ .dashboard{padding:8px}
+ .top{height:70px;min-height:70px}
+ .clock{font-size:48px}
+ .brand{font-size:8px}
+ .brand strong{font-size:11px}
+ .grid{height:calc(100% - 91px);grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.15fr .9fr .9fr;gap:7px}
+ .weather{grid-column:1/3;grid-row:1;padding:7px 3px}
+ .city{padding:3px 5px}
+ .cityname{font-size:8px;letter-spacing:0}
+ .temp{font-size:27px}
+ .weatherline{font-size:9px}
+ .photo{grid-column:1/3;grid-row:2}
+ .f1{grid-column:1/2;grid-row:3}
+ .traffic{grid-column:1/3;grid-row:4}
+ .feast{grid-column:2/3;grid-row:3}
+}
+</style>
+</head>
+<body>
+<div class="dashboard">
+ <header class="top">
+  <div><div class="clock" id="clock">--:--</div><div class="date" id="date">Chargement…</div></div>
+  <div class="brand"><strong>MAISON · DASHBOARD</strong>COCKPIT CONNECTÉ</div>
+ </header>
+ <main class="grid">
+  <section class="card weather">
+   <div class="city"><div class="cityname">SAINT-ANDRÉ-DE-CUBZAC</div><div class="temp" id="t0">—°</div><div class="weatherline" id="w0">Météo en cours…</div></div>
+   <div class="city"><div class="cityname">BORDEAUX</div><div class="temp" id="t1">—°</div><div class="weatherline" id="w1">Météo en cours…</div></div>
+   <div class="city"><div class="cityname">SOULAC-SUR-MER</div><div class="temp" id="t2">—°</div><div class="weatherline" id="w2">Météo en cours…</div><div class="weatherline sea" id="sea">Mer : —°</div></div>
+  </section>
+  <section class="card photo">
+   <img id="dailyPhoto" alt="Paysage du jour" src="">
+   <div class="photo-label"><div class="kicker">ÉCHAPPÉE DU JOUR</div><div class="photo-title">Un paysage pour s'évader</div></div>
+  </section>
+  <section class="card f1">
+   <div class="kicker">FORMULE 1 · 2027</div>
+   <div class="f1-main" id="f1next">Calendrier en chargement…</div>
+   <div class="f1-list" id="f1list">Récupération du calendrier et des classements.</div>
+   <div class="muted" style="margin-top:8px">Source : Jolpica F1</div>
+  </section>
+  <section class="card traffic">
+   <div class="kicker">CIRCULATION · SAINT-ANDRÉ → BORDEAUX</div>
+   <div class="map-wrap">
+    <iframe title="Carte Waze du trafic autour de Bordeaux" src="https://embed.waze.com/iframe?zoom=10&lat=44.91&lon=-0.48&ct=livemap" allowfullscreen></iframe>
+    <div class="map-note">TRAFIC WAZE EN DIRECT · SECTEUR BORDEAUX</div>
+   </div>
+   <div class="traffic-bottom"><span>Vert : fluide · Orange : ralenti · Rouge : dense</span><a href="https://www.google.com/maps/dir/?api=1&origin=Saint-Andr%C3%A9-de-Cubzac&destination=Bordeaux&travelmode=driving" target="_blank">OUVRIR L'ITINÉRAIRE ↗</a></div>
+  </section>
+  <section class="card feast">
+   <div class="kicker">SAINT DU JOUR</div>
+   <div class="feast-name" id="feast">Recherche…</div>
+   <div class="muted" id="feastSub">Calendrier Nominis</div>
+   <div class="muted" style="margin-top:10px"><a style="color:#80c8e7;text-decoration:none" href="https://nominis.cef.fr/" target="_blank">Voir Nominis ↗</a></div>
+  </section>
+ </main>
+ <div class="footer" id="updated">Météo : Open-Meteo · Trafic : Waze · Horloge locale</div>
+</div>
+<script>
+(function(){
+ function pad(n){return n<10?'0'+n:n;}
+ function tick(){
+  var d=new Date();
+  document.getElementById('clock').innerHTML=pad(d.getHours())+':'+pad(d.getMinutes());
+  var days=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+  var months=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+  document.getElementById('date').innerHTML=days[d.getDay()]+' '+d.getDate()+' '+months[d.getMonth()]+' '+d.getFullYear();
+ }
+ tick();setInterval(tick,1000);
+
+ function request(url,ok,fail){
+  var x=new XMLHttpRequest();
+  x.open('GET',url,true);x.timeout=12000;
+  x.onreadystatechange=function(){if(x.readyState===4){if(x.status>=200&&x.status<300){try{ok(JSON.parse(x.responseText));}catch(e){if(fail)fail();}}else if(fail){fail();}}};
+  x.ontimeout=function(){if(fail)fail();};x.onerror=function(){if(fail)fail();};x.send();
+ }
+ var places=[
+  {lat:44.994,lon:-0.447,t:'t0',w:'w0'},
+  {lat:44.8378,lon:-0.5792,t:'t1',w:'w1'},
+  {lat:45.512,lon:-1.125,t:'t2',w:'w2'}
+ ];
+ function weatherCode(c){
+  if(c===0)return 'Ciel dégagé';
+  if(c===1||c===2)return 'Peu nuageux';
+  if(c===3)return 'Couvert';
+  if(c===45||c===48)return 'Brouillard';
+  if(c>=51&&c<=67)return 'Pluie / bruine';
+  if(c>=71&&c<=77)return 'Neige';
+  if(c>=80&&c<=82)return 'Averses';
+  if(c>=95)return 'Orages';
+  return 'Conditions météo';
+ }
+ function loadWeather(p,i){
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+p.lat+'&longitude='+p.lon+'&current=temperature_2m,precipitation,weather_code,wind_speed_10m&temperature_unit=celsius&wind_speed_unit=kmh&timezone=Europe%2FParis';
+  request(url,function(data){
+   var c=data.current||{};
+   document.getElementById(p.t).innerHTML=(c.temperature_2m!==undefined?Math.round(c.temperature_2m):'—')+'°';
+   document.getElementById(p.w).innerHTML=weatherCode(c.weather_code)+'<br>Pluie '+(c.precipitation!==undefined?c.precipitation:'—')+' mm · Vent '+(c.wind_speed_10m!==undefined?Math.round(c.wind_speed_10m):'—')+' km/h';
+  },function(){document.getElementById(p.w).innerHTML='Météo momentanément indisponible';});
+ }
+ for(var i=0;i<places.length;i++){loadWeather(places[i],i);}
+ function loadSea(){
+  var url='https://marine-api.open-meteo.com/v1/marine?latitude=45.50&longitude=-1.13&hourly=sea_surface_temperature&forecast_days=1&timezone=Europe%2FParis';
+  request(url,function(data){
+   var a=data.hourly&&data.hourly.sea_surface_temperature;
+   var times=data.hourly&&data.hourly.time;
+   if(a&&a.length){var now=new Date(),best=0,diff=999999999;for(var j=0;j<times.length;j++){var dt=Math.abs(new Date(times[j]).getTime()-now.getTime());if(dt<diff){diff=dt;best=j;}}
+    document.getElementById('sea').innerHTML='Eau de mer : '+(a[best]!==null?Number(a[best]).toFixed(1):'—')+'°C';
+   }
+  },function(){document.getElementById('sea').innerHTML='Eau de mer : indisponible';});
+ }
+ loadSea();
+
+ function loadSaint(){
+  var d=new Date(),url='https://nominis.cef.fr/json/saintdujour.php?jour='+d.getDate()+'&mois='+(d.getMonth()+1)+'&annee='+d.getFullYear();
+  request(url,function(data){
+   var s=data&&data.response&&data.response.saintdujour;
+   if(s&&s.nom){document.getElementById('feast').innerHTML=s.nom;document.getElementById('feastSub').innerHTML='Fête du calendrier · Nominis';}
+   else{document.getElementById('feast').innerHTML='Saint du jour';}
+  },function(){document.getElementById('feast').innerHTML='Saint du jour';document.getElementById('feastSub').innerHTML='Donnée indisponible';});
+ }
+ loadSaint();
+
+ function loadF1(){
+  var year=new Date().getFullYear();
+  var url='https://api.jolpi.ca/ergast/f1/'+year+'.json?limit=30';
+  request(url,function(data){
+   var races=data&&data.MRData&&data.MRData.RaceTable&&data.MRData.RaceTable.Races;
+   var now=new Date(),next=null,list=[];
+   if(races&&races.length){
+    for(var i=0;i<races.length;i++){
+     var r=races[i],dt=new Date(r.date+'T'+(r.time||'12:00:00Z'));
+     if(dt>=now&&!next)next=r;
+     if(list.length<4)list.push(r);
+    }
+    if(next){
+     document.getElementById('f1next').innerHTML='Prochain GP : '+next.raceName;
+     document.getElementById('f1list').innerHTML=next.date.split('-').reverse().join('/')+' · '+next.Circuit.circuitName+'<br>'+races.length+' courses au calendrier '+year;
+    }else{
+     document.getElementById('f1next').innerHTML='Saison '+year;
+     document.getElementById('f1list').innerHTML='Calendrier récupéré · prochain rendez-vous à confirmer.';
+    }
+   }else{
+    document.getElementById('f1next').innerHTML='Calendrier '+year;
+    document.getElementById('f1list').innerHTML='Le programme sera affiché dès sa publication par la source.';
+   }
+  },function(){document.getElementById('f1next').innerHTML='F1 · calendrier';document.getElementById('f1list').innerHTML='Connexion au calendrier F1 indisponible.';});
+  var prev=year-1;
+  request('https://api.jolpi.ca/ergast/f1/'+prev+'/driverStandings.json?limit=3',function(d){
+   var lists=d&&d.MRData&&d.MRData.StandingsTable&&d.MRData.StandingsTable.StandingsLists;
+   var ds=lists&&lists[0]&&lists[0].DriverStandings;
+   if(ds&&ds.length){
+    var line='<br><br><b>Classement '+prev+'</b><br>';
+    for(var q=0;q<ds.length&&q<3;q++){line+=(q+1)+'. '+ds[q].Driver.givenName+' '+ds[q].Driver.familyName+' · '+ds[q].points+' pts<br>';}
+    document.getElementById('f1list').innerHTML+=line;
+   }
+  });
+  request('https://api.jolpi.ca/ergast/f1/'+prev+'/last/results.json?limit=3',function(d){
+   var rr=d&&d.MRData&&d.MRData.RaceTable&&d.MRData.RaceTable.Races;
+   if(rr&&rr[0]&&rr[0].Results){
+    var podium=rr[0].Results,txt='<br><b>Dernier podium '+prev+'</b><br>';
+    for(var q=0;q<podium.length&&q<3;q++){txt+=(q+1)+'. '+podium[q].Driver.familyName+'<br>';}
+    document.getElementById('f1list').innerHTML+=txt;
+   }
+  });
+ }
+ loadF1();
+
+ var today=new Date(),seed=today.getFullYear()+''+pad(today.getMonth()+1)+pad(today.getDate());
+ document.getElementById('dailyPhoto').src='https://picsum.photos/seed/paysage'+seed+'/1100/650';
+ document.getElementById('updated').innerHTML='Actualisation météo automatique · Sources : Open-Meteo, Jolpica F1, Nominis et Waze';
+ setInterval(function(){for(var k=0;k<places.length;k++){loadWeather(places[k],k);}loadSea();},900000);
+})();
+</script>
+</body>
+</html>
